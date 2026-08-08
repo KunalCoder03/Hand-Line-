@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HandConnect</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="HandConnect visual hand tracker">
+      <video id="webcam" class="webcam" autoplay playsinline muted></video>
+      <canvas id="overlay" class="overlay"></canvas>
+
+      <section class="hud-panel" aria-live="polite">
+        <div class="brand">HandConnect</div>
+        <dl class="stats">
+          <div>
+            <dt>Hands Detected</dt>
+            <dd id="handsValue">0</dd>
+          </div>
+          <div>
+            <dt>FPS</dt>
+            <dd id="fpsValue">--</dd>
+          </div>
+          <div>
+            <dt>Gesture</dt>
+            <dd id="gestureValue" class="gesture gesture-fist">Fist</dd>
+          </div>
+          <div>
+            <dt>Spread</dt>
+            <dd id="spreadValue" class="spread">0%</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div id="startGate" class="start-gate">
+        <div class="start-copy">
+          <h1>HandConnect</h1>
+          <p>Allow camera access to start the live neon string overlay.</p>
+          <button id="startButton" type="button">Allow Camera</button>
+        </div>
+      </div>
+
+      <div id="loading" class="loading is-hidden" role="status" aria-live="polite">
+        <span class="spinner"></span>
+        <span>Initializing hand tracker</span>
+      </div>
+
+      <div id="statusToast" class="status-toast is-hidden"></div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
